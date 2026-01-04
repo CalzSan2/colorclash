@@ -1,0 +1,626 @@
+
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Color Clash — Protótipo (HTML5)</title>
+  <style>
+    :root {
+      --bg: #071428;
+      --panel: #0f1720;
+      --text: #e6eef6;
+      --p1-color: #ff4757;
+      --p2-color: #3b82f6;
+      --power-yellow: #f59e0b;
+      --power-green: #10b981;
+      --power-blue: #3b82f6;
+      --power-purple: #8b5cf6;
+      --power-pink: #ec4899;
+      --power-red: #ef4444;
+      --power-teal: #14b8a6;
+      --power-orange: #f97316;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, var(--bg) 0%, #071827 100%);
+    }
+    .wrap {
+      display: flex;
+      gap: 24px;
+      padding: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+      min-height: 100vh;
+      align-items: center;
+    }
+    .game {
+      background: var(--panel);
+      padding: 16px;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(2,6,23,.8);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    canvas {
+      background: #071827;
+      display: block;
+      border-radius: 12px;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
+    }
+    .hud {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 320px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.05);
+      box-shadow: 0 4px 16px rgba(2,6,23,.5);
+      backdrop-filter: blur(4px);
+    }
+    h1 {
+      font-size: 20px;
+      margin: 0 0 8px 0;
+      font-weight: 600;
+      background: linear-gradient(90deg, var(--p1-color), var(--p2-color));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .scores {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+    .player-line {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      box-shadow: 0 0 8px currentColor;
+    }
+    button {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 0;
+      background: linear-gradient(90deg, #0b67ff, #3b82f6);
+      color: white;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+      box-shadow: 0 2px 8px rgba(11, 103, 255, 0.3);
+    }
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(11, 103, 255, 0.4);
+    }
+    button:active {
+      transform: translateY(0);
+    }
+    small {
+      opacity: 0.8;
+    }
+    .footer {
+      font-size: 14px;
+      color: #9fb2c6;
+      line-height: 1.5;
+    }
+    hr {
+      border: none;
+      height: 1px;
+      background: rgba(255,255,255,0.1);
+      margin: 12px 0;
+    }
+    #powerStatus {
+      background: rgba(0,0,0,0.2);
+      padding: 8px;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+    #powerStatus div {
+      padding: 4px;
+      border-radius: 4px;
+      margin: 4px 0;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    #p1Power {
+      background: rgba(255, 71, 87, 0.1);
+    }
+    #p2Power {
+      background: rgba(59, 130, 246, 0.1);
+    }
+    .power-icon {
+      margin-right: 6px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <loading-screen></loading-screen>
+  <div class="wrap">
+<div class="game card">
+      <canvas id="game" width="720" height="480"></canvas>
+    </div>
+
+    <div class="hud">
+      <div class="card">
+        <h1>Color Clash — Protótipo</h1>
+        <div class="scores">
+          <div class="player-line"><div class="dot" style="background:#ff4757"></div><div>Jogador 1 (WASD)</div></div>
+          <div id="score1">0</div>
+        </div>
+        <div class="scores" style="margin-top:6px">
+          <div class="player-line"><div class="dot" style="background:#3b82f6"></div><div>Jogador 2 (Setas)</div></div>
+          <div id="score2">0</div>
+        </div>
+        <hr />
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div>Tempo restante: <strong id="timer">60</strong>s</div>
+            <div style="font-size:13px;color:#9fb2c6">Mapa em grade 30×20 (cada tile pintável)</div>
+        <div id="powerStatus">
+          <div id="p1Power" style="color:var(--p1-color)"><span class="power-icon">⏳</span>J1: Nenhum poder ativo</div>
+          <div id="p2Power" style="color:var(--p2-color)"><span class="power-icon">⏳</span>J2: Nenhum poder ativo</div>
+        </div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+          <button id="btnRestart">Reiniciar</button>
+          <button id="btnPause">Pausar</button>
+          <div style="font-size:13px;color:#9fb2c6">
+            Poderes: J1 (T) | J2 (M)
+          </div>
+        </div>
+</div>
+      </div>
+
+      <div class="card">
+        <h1>Controles</h1>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <small><strong>Jogador 1</strong>: W A S D</small>
+          <small><strong>Jogador 2</strong>: ← ↑ ↓ →</small>
+          <small>Segure a tecla para mover — cada tile que o jogador atravessa é pintado.</small>
+        </div>
+      </div>
+
+      <div class="card footer">
+        Protótipo simples — posso adaptar para: power-ups, IA, rede (multiplayer online) ou diferentes modos.
+      </div>
+    </div>
+  </div>
+  <script>
+document.addEventListener('DOMContentLoaded', function() {
+// Config
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cols = 30, rows = 20; // grid
+  const tile = Math.floor(W/cols);
+  const grid = new Array(cols*rows).fill(null); // null | 'p1' | 'p2'
+  const gameTime = 60; // seconds
+  // Players
+  const players = {
+    p1: {x: tile*2 + tile/2, y: tile*2 + tile/2, speed: 140, color: '#ff4757', keys:{up:'w',left:'a',down:'s',right:'d', power:'t'}, powerActive: false, powerTimer: 0, powerType: null },
+    p2: {x: W - tile*2 - tile/2, y: H - tile*2 - tile/2, speed: 140, color: '#3b82f6', keys:{up:'ArrowUp',left:'ArrowLeft',down:'ArrowDown',right:'ArrowRight', power:'m'}, powerActive: false, powerTimer: 0, powerType: null }
+  };
+  // Power-ups
+  const powerUps = [];
+  const powerTypes = [
+    { 
+      name: 'Velocidade', 
+      color: 'var(--power-yellow)', 
+      icon: '⚡', 
+      duration: 5, 
+      effect: (p) => { 
+        p.speed = 200;
+        p.originalSpeed = p.originalSpeed || p.speed;
+      },
+      cleanup: (p) => { p.speed = p.originalSpeed; }
+    },
+    { 
+      name: 'Pintura Dupla', 
+      color: 'var(--power-green)', 
+      icon: '🖌️', 
+      duration: 5, 
+      effect: (p) => { 
+        p.paintRadius = 2;
+        p.originalPaintRadius = p.originalPaintRadius || 1;
+      },
+      cleanup: (p) => { p.paintRadius = p.originalPaintRadius; }
+    },
+    { 
+      name: 'Congelar', 
+      color: 'var(--power-blue)', 
+      icon: '❄️', 
+      duration: 3, 
+      effect: (p, opponent) => { 
+        if(opponent) {
+          opponent.frozen = true;
+          opponent.originalSpeed = opponent.originalSpeed || opponent.speed;
+          opponent.speed = 70;
+        }
+      },
+      cleanup: (p, opponent) => { 
+        if(opponent) {
+          opponent.speed = opponent.originalSpeed;
+          opponent.frozen = false;
+        }
+      }
+    },
+    { 
+      name: 'Invisibilidade', 
+      color: 'var(--power-purple)', 
+      icon: '👻', 
+      duration: 4, 
+      effect: (p) => { p.stealth = true; },
+      cleanup: (p) => { p.stealth = false; }
+    },
+    { 
+      name: 'Teleporte', 
+      color: 'var(--power-pink)', 
+      icon: '🌀', 
+      duration: 0, 
+      effect: (p) => { 
+        p.x = Math.random() * (W - tile*2) + tile;
+        p.y = Math.random() * (H - tile*2) + tile;
+        // Paint new position
+        paintTileForPlayer(p.x, p.y, p === players.p1 ? 'p1' : 'p2');
+      } 
+    },
+    { 
+      name: 'Imã', 
+      color: 'var(--power-red)', 
+      icon: '🧲', 
+      duration: 6, 
+      effect: (p) => { p.magnet = true; },
+      cleanup: (p) => { p.magnet = false; }
+    },
+    { 
+      name: 'Escudo', 
+      color: 'var(--power-teal)', 
+      icon: '🛡️', 
+      duration: 5, 
+      effect: (p) => { p.shield = true; },
+      cleanup: (p) => { p.shield = false; }
+    },
+    { 
+      name: 'Bomba', 
+      color: 'var(--power-orange)', 
+      icon: '💣', 
+      duration: 0, 
+      effect: (p, opponent) => {
+        // Clear 3x3 area around player
+        const cx = Math.floor(p.x / tile);
+        const cy = Math.floor(p.y / tile);
+        for(let x = cx - 1; x <= cx + 1; x++) {
+          for(let y = cy - 1; y <= cy + 1; y++) {
+            const i = idx(x,y);
+            if(i >= 0) grid[i] = null;
+          }
+        }
+        // Visual effect
+        ctx.fillStyle = 'rgba(255,165,0,0.5)';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, tile*1.5, 0, Math.PI*2);
+        ctx.fill();
+      } 
+    }
+  ];
+const keysDown = {};
+  let last = performance.now();
+  let elapsed = 0;
+  let remaining = gameTime;
+  let running = true;
+
+  // Helpers
+  function idx(cx,cy){
+    if(cx<0||cx>=cols||cy<0||cy>=rows) return -1;
+    return cy*cols + cx;
+  }
+  function paintTileForPlayer(px,py, id){
+    const p = players[id];
+    const radius = p.paintRadius || 1;
+    const cx = Math.floor(px / tile);
+    const cy = Math.floor(py / tile);
+    
+    for(let x = cx - radius + 1; x <= cx + radius - 1; x++) {
+      for(let y = cy - radius + 1; y <= cy + radius - 1; y++) {
+        const i = idx(x,y);
+        if(i >= 0) grid[i] = id;
+      }
+    }
+  }
+  function spawnPowerUp() {
+    if(powerUps.length < 3 && Math.random() < 0.02) {
+const type = powerTypes[Math.floor(Math.random() * powerTypes.length)];
+      powerUps.push({
+        x: Math.floor(Math.random() * (cols-2) + 1) * tile + tile/2,
+        y: Math.floor(Math.random() * (rows-2) + 1) * tile + tile/2,
+        type: type,
+        timer: 10
+      });
+    }
+  }
+  function updatePowerStatus() {
+    const p1 = players.p1;
+    const p2 = players.p2;
+    
+    const p1Status = p1.powerActive 
+      ? `<span class="power-icon">${p1.powerType.icon}</span>J1: ${p1.powerType.name} (${p1.powerTimer.toFixed(1)}s)`
+      : p1.powerType 
+        ? `<span class="power-icon">✅</span>J1: ${p1.powerType.name} (pronto)`
+        : '<span class="power-icon">⏳</span>J1: Nenhum poder ativo';
+    
+    const p2Status = p2.powerActive 
+      ? `<span class="power-icon">${p2.powerType.icon}</span>J2: ${p2.powerType.name} (${p2.powerTimer.toFixed(1)}s)`
+      : p2.powerType 
+        ? `<span class="power-icon">✅</span>J2: ${p2.powerType.name} (pronto)`
+        : '<span class="power-icon">⏳</span>J2: Nenhum poder ativo';
+    
+    document.getElementById('p1Power').innerHTML = p1Status;
+    document.getElementById('p2Power').innerHTML = p2Status;
+  }
+function update(dt){
+    // Spawn power-ups
+    spawnPowerUp();
+
+    // Update power-ups
+    for(let i = powerUps.length-1; i >= 0; i--) {
+      powerUps[i].timer -= dt;
+      if(powerUps[i].timer <= 0) {
+        powerUps.splice(i, 1);
+      }
+    }
+    updatePowerStatus();
+for(let i = powerUps.length-1; i >= 0; i--) {
+      powerUps[i].timer -= dt;
+      if(powerUps[i].timer <= 0) {
+        powerUps.splice(i, 1);
+      }
+    }
+
+    // Move players and handle power-ups
+    for(const id of ['p1','p2']){
+      const p = players[id];
+      // Handle power activation
+      if(keysDown[p.keys.power] && !p.powerActive && p.powerType) {
+        p.powerActive = true;
+        p.powerTimer = p.powerType.duration;
+        const opponent = id === 'p1' ? players.p2 : players.p1;
+        p.powerType.effect(p, opponent);
+      }
+// Update active power
+      if(p.powerActive) {
+        p.powerTimer -= dt;
+        if(p.powerTimer <= 0) {
+          p.powerActive = false;
+          p.speed = 140;
+          if(p.paintRadius) p.paintRadius = 1;
+          if(p.powerType.cleanup) p.powerType.cleanup(p);
+          p.powerType = null;
+        }
+      }
+
+      // Magnet effect - attract nearby power-ups
+      if(p.magnet) {
+        for(let i = 0; i < powerUps.length; i++) {
+          const pu = powerUps[i];
+          const dist = Math.hypot(p.x - pu.x, p.y - pu.y);
+          if(dist < tile * 3) {
+            const angle = Math.atan2(p.y - pu.y, p.x - pu.x);
+            pu.x += Math.cos(angle) * -100 * dt;
+            pu.y += Math.sin(angle) * -100 * dt;
+          }
+        }
+      }
+// Movement
+      let dx=0, dy=0;
+      if(keysDown[p.keys.left]) dx -= 1;
+      if(keysDown[p.keys.right]) dx += 1;
+      if(keysDown[p.keys.up]) dy -= 1;
+      if(keysDown[p.keys.down]) dy += 1;
+      if(dx!==0 || dy!==0){
+        const len = Math.hypot(dx,dy);
+        dx = dx/len; dy = dy/len;
+        p.x += dx * p.speed * dt;
+        p.y += dy * p.speed * dt;
+        // clamp
+        p.x = Math.max(tile/2, Math.min(W - tile/2, p.x));
+        p.y = Math.max(tile/2, Math.min(H - tile/2, p.y));
+      }
+
+      // Paint tile under player
+      paintTileForPlayer(p.x, p.y, id);
+
+      // Check power-up collision
+      for(let i = powerUps.length-1; i >= 0; i--) {
+        const pu = powerUps[i];
+        if(Math.hypot(p.x - pu.x, p.y - pu.y) < tile) {
+          p.powerType = pu.type;
+          powerUps.splice(i, 1);
+          break;
+        }
+      }
+    }
+  }
+  function draw(){
+    // background
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = '#071827';
+    ctx.fillRect(0,0,W,H);
+
+    // draw power-ups with pulsing effect
+    for(const pu of powerUps) {
+      const pulse = Math.sin(Date.now()/300) * 3 + 3;
+      ctx.beginPath();
+      ctx.fillStyle = pu.type.color;
+      ctx.shadowColor = pu.type.color;
+      ctx.shadowBlur = 10;
+      ctx.arc(pu.x, pu.y, tile*0.3 + pulse, 0, Math.PI*2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      // Draw icon
+      ctx.font = `${tile*0.4}px Arial`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#fff';
+      ctx.fillText(pu.type.icon, pu.x, pu.y);
+    }
+    // draw grid tiles with subtle glow
+    for(let y=0;y<rows;y++){
+      for(let x=0;x<cols;x++){
+        const i = idx(x,y);
+        const owner = grid[i];
+        if(owner==='p1'){
+          ctx.fillStyle = players.p1.color;
+          ctx.globalAlpha = 0.3;
+          ctx.fillRect(x*tile, y*tile, tile, tile);
+          ctx.shadowColor = players.p1.color;
+          ctx.shadowBlur = 5;
+          ctx.fillRect(x*tile, y*tile, tile, tile);
+          ctx.shadowBlur = 0;
+        } else if(owner==='p2'){
+          ctx.fillStyle = players.p2.color;
+          ctx.globalAlpha = 0.3;
+          ctx.fillRect(x*tile, y*tile, tile, tile);
+          ctx.shadowColor = players.p2.color;
+          ctx.shadowBlur = 5;
+          ctx.fillRect(x*tile, y*tile, tile, tile);
+          ctx.shadowBlur = 0;
+        }
+        // tile border
+        ctx.globalAlpha = 0.1;
+        ctx.strokeStyle = '#9fb2c6';
+        ctx.strokeRect(x*tile, y*tile, tile, tile);
+      }
+    }
+    ctx.globalAlpha = 1;
+
+    // draw players with better effects
+    for(const id of ['p1','p2']){
+      const p = players[id];
+      if(!p.stealth) {
+        // Player glow
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 15;
+        ctx.arc(p.x, p.y, tile*0.4, 0, Math.PI*2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        
+        // Player core
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.arc(p.x, p.y, tile*0.35, 0, Math.PI*2);
+        ctx.fill();
+        
+        // outline
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#0b1220';
+        ctx.stroke();
+        
+        // shield effect
+        if(p.shield) {
+          ctx.beginPath();
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([5, 3]);
+          ctx.arc(p.x, p.y, tile*0.45 + 5, 0, Math.PI*2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+        
+        // frozen effect
+        if(p.frozen) {
+          ctx.beginPath();
+          ctx.strokeStyle = '#3b82f6';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([3, 3]);
+          ctx.arc(p.x, p.y, tile*0.5, 0, Math.PI*2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+      }
+    }
+  }
+function updateScoreHUD(){
+    const s1 = grid.filter(g=>g==='p1').length;
+    const s2 = grid.filter(g=>g==='p2').length;
+    document.getElementById('score1').textContent = s1;
+    document.getElementById('score2').textContent = s2;
+  }
+
+  function gameLoop(now){
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    if(running){
+      elapsed += dt;
+      // countdown
+      remaining = Math.max(0, gameTime - Math.floor(elapsed));
+      document.getElementById('timer').textContent = remaining;
+
+      update(dt);
+      updateScoreHUD();
+      draw();
+
+      if(remaining<=0){
+        running = false;
+        // show result
+        const s1 = grid.filter(g=>g==='p1').length;
+        const s2 = grid.filter(g=>g==='p2').length;
+        setTimeout(()=>{
+          const msg = (s1>s2)? 'Jogador 1 venceu!': (s2>s1)? 'Jogador 2 venceu!': 'Empate!';
+          alert(msg + `\nPlacar: ${s1} x ${s2}`);
+        }, 50);
+      }
+    }
+    requestAnimationFrame(gameLoop);
+  }
+
+  // Input
+  window.addEventListener('keydown', e=>{ keysDown[e.key] = true; });
+  window.addEventListener('keyup', e=>{ keysDown[e.key] = false; });
+  // Buttons
+  document.getElementById('btnRestart').addEventListener('click', ()=>{
+    for(let i=0;i<grid.length;i++) grid[i]=null;
+    // reset players positions and states
+    players.p1.x = tile*2 + tile/2; players.p1.y = tile*2 + tile/2;
+    players.p2.x = W - tile*2 - tile/2; players.p2.y = H - tile*2 - tile/2;
+    players.p1.powerActive = false; players.p1.powerType = null; 
+    players.p1.speed = 140; players.p1.stealth = false; 
+    players.p1.magnet = false; players.p1.shield = false;
+    players.p2.powerActive = false; players.p2.powerType = null; 
+    players.p2.speed = 140; players.p2.stealth = false;
+    players.p2.magnet = false; players.p2.shield = false;
+powerUps.length = 0;
+    elapsed = 0; remaining = gameTime; running = true;
+  });
+document.getElementById('btnPause').addEventListener('click', (ev)=>{
+    running = !running;
+    ev.target.textContent = running? 'Pausar' : 'Continuar';
+  });
+
+  // Initialize: paint starting tiles
+  paintTileForPlayer(players.p1.x, players.p1.y, 'p1');
+  paintTileForPlayer(players.p2.x, players.p2.y, 'p2');
+
+  requestAnimationFrame(gameLoop);
+})();
+</script>
+</body>
+</html>
