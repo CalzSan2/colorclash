@@ -1,626 +1,660 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Color Clash — Protótipo (HTML5)</title>
-  <style>
-    :root {
-      --bg: #071428;
-      --panel: #0f1720;
-      --text: #e6eef6;
-      --p1-color: #ff4757;
-      --p2-color: #3b82f6;
-      --power-yellow: #f59e0b;
-      --power-green: #10b981;
-      --power-blue: #3b82f6;
-      --power-purple: #8b5cf6;
-      --power-pink: #ec4899;
-      --power-red: #ef4444;
-      --power-teal: #14b8a6;
-      --power-orange: #f97316;
-    }
-    html, body {
-      height: 100%;
-      margin: 0;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      color: var(--text);
-      background: linear-gradient(180deg, var(--bg) 0%, #071827 100%);
-    }
-    .wrap {
-      display: flex;
-      gap: 24px;
-      padding: 24px;
-      max-width: 1200px;
-      margin: 0 auto;
-      min-height: 100vh;
-      align-items: center;
-    }
-    .game {
-      background: var(--panel);
-      padding: 16px;
-      border-radius: 16px;
-      box-shadow: 0 8px 32px rgba(2,6,23,.8);
-      border: 1px solid rgba(255,255,255,0.05);
-    }
-    canvas {
-      background: #071827;
-      display: block;
-      border-radius: 12px;
-      box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
-    }
-    .hud {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      width: 320px;
-    }
-    .card {
-      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
-      padding: 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.05);
-      box-shadow: 0 4px 16px rgba(2,6,23,.5);
-      backdrop-filter: blur(4px);
-    }
-    h1 {
-      font-size: 20px;
-      margin: 0 0 8px 0;
-      font-weight: 600;
-      background: linear-gradient(90deg, var(--p1-color), var(--p2-color));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-    .scores {
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      align-items: center;
-    }
-    .player-line {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .dot {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      box-shadow: 0 0 8px currentColor;
-    }
-    button {
-      padding: 10px 16px;
-      border-radius: 10px;
-      border: 0;
-      background: linear-gradient(90deg, #0b67ff, #3b82f6);
-      color: white;
-      cursor: pointer;
-      font-weight: 500;
-      transition: all 0.2s;
-      box-shadow: 0 2px 8px rgba(11, 103, 255, 0.3);
-    }
-    button:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(11, 103, 255, 0.4);
-    }
-    button:active {
-      transform: translateY(0);
-    }
-    small {
-      opacity: 0.8;
-    }
-    .footer {
-      font-size: 14px;
-      color: #9fb2c6;
-      line-height: 1.5;
-    }
-    hr {
-      border: none;
-      height: 1px;
-      background: rgba(255,255,255,0.1);
-      margin: 12px 0;
-    }
-    #powerStatus {
-      background: rgba(0,0,0,0.2);
-      padding: 8px;
-      border-radius: 8px;
-      margin-top: 8px;
-    }
-    #powerStatus div {
-      padding: 4px;
-      border-radius: 4px;
-      margin: 4px 0;
-      font-size: 14px;
-      font-weight: 500;
-    }
-    #p1Power {
-      background: rgba(255, 71, 87, 0.1);
-    }
-    #p2Power {
-      background: rgba(59, 130, 246, 0.1);
-    }
-    .power-icon {
-      margin-right: 6px;
-      font-size: 16px;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lava Rápido Estética Automotiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+        .hero-overlay { background: linear-gradient(to right, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.7)); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+        .text-gradient { background: linear-gradient(to right, #3b82f6, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: #3b82f6; transition: width 0.3s; }
+        .nav-link:hover::after { width: 100%; }
+        .smooth-scroll { scroll-behavior: smooth; }
+    </style>
 </head>
-<body>
-  <loading-screen></loading-screen>
-  <div class="wrap">
-<div class="game card">
-      <canvas id="game" width="720" height="480"></canvas>
-    </div>
+<body class="bg-slate-50 text-slate-800 smooth-scroll">
 
-    <div class="hud">
-      <div class="card">
-        <h1>Color Clash — Protótipo</h1>
-        <div class="scores">
-          <div class="player-line"><div class="dot" style="background:#ff4757"></div><div>Jogador 1 (WASD)</div></div>
-          <div id="score1">0</div>
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 bg-slate-900/95 backdrop-blur-md border-b border-slate-800">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="car" class="w-8 h-8 text-blue-500"></i>
+                    <span class="text-2xl font-bold text-white">Lava<span class="text-blue-500">Rápido</span></span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-slate-300 hover:text-white transition">Home</a>
+                    <a href="#servicos" class="nav-link text-slate-300 hover:text-white transition">Serviços</a>
+                    <a href="#funcionamento" class="nav-link text-slate-300 hover:text-white transition">Funcionamento</a>
+                    <a href="#agendamento" class="nav-link text-slate-300 hover:text-white transition">Agendar</a>
+                    <a href="#precos" class="nav-link text-slate-300 hover:text-white transition">Preços</a>
+                    <a href="#eventos" class="nav-link text-slate-300 hover:text-white transition">Eventos</a>
+                    <a href="#localizacao" class="nav-link text-slate-300 hover:text-white transition">Localização</a>
+                    <a href="#suporte" class="nav-link text-slate-300 hover:text-white transition">Ajuda</a>
+                    <a href="#contato" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full font-medium transition">Contato</a>
+                </div>
+
+                <button id="mobile-menu-btn" class="md:hidden text-white">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 space-y-4">
+                <a href="#home" class="block text-slate-300 hover:text-white transition">Home</a>
+                <a href="#servicos" class="block text-slate-300 hover:text-white transition">Serviços</a>
+                    <a href="#funcionamento" class="nav-link text-slate-300 hover:text-white transition">Funcionamento</a>
+                    <a href="#agendamento" class="nav-link text-slate-300 hover:text-white transition">Agendar</a>
+                <a href="#precos" class="block text-slate-300 hover:text-white transition">Preços</a>
+                <a href="#eventos" class="block text-slate-300 hover:text-white transition">Eventos</a>
+                <a href="#suporte" class="block text-slate-300 hover:text-white transition">Ajuda</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center gradient-bg pt-20">
+        <div class="absolute inset-0">
+            <img src="http://static.photos/automotive/1200x630/42" alt="Carro limpo" class="w-full h-full object-cover opacity-40">
+            <div class="absolute inset-0 hero-overlay"></div>
         </div>
-        <div class="scores" style="margin-top:6px">
-          <div class="player-line"><div class="dot" style="background:#3b82f6"></div><div>Jogador 2 (Setas)</div></div>
-          <div id="score2">0</div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="max-w-3xl">
+                <div class="inline-block px-4 py-2 bg-blue-600/20 border border-blue-500/30 rounded-full mb-6">
+                    <span class="text-blue-400 font-medium text-sm">✨ Estética Automotiva Premium</span>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                    Seu carro <span class="text-gradient">brilhando</span> como novo
+                </h1>
+                <p class="text-xl text-slate-300 mb-8 leading-relaxed">
+                    Serviços completos de estética automotiva com produtos de alta qualidade e profissionais especializados. 
+                    Cuidamos do seu veículo como se fosse nosso.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#precos" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-semibold text-lg transition text-center flex items-center justify-center gap-2">
+                        <span>Ver Preços</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="https://instagram.com/eu_santos_jj" target="_blank" class="bg-transparent border-2 border-white/30 hover:border-white text-white px-8 py-4 rounded-full font-semibold text-lg transition text-center">
+                        Agendar Horário
+                    </a>
+                </div>
+            </div>
         </div>
-        <hr />
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <div>
-            <div>Tempo restante: <strong id="timer">60</strong>s</div>
-            <div style="font-size:13px;color:#9fb2c6">Mapa em grade 30×20 (cada tile pintável)</div>
-        <div id="powerStatus">
-          <div id="p1Power" style="color:var(--p1-color)"><span class="power-icon">⏳</span>J1: Nenhum poder ativo</div>
-          <div id="p2Power" style="color:var(--p2-color)"><span class="power-icon">⏳</span>J2: Nenhum poder ativo</div>
+
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-8 h-8 text-white/50"></i>
         </div>
+    </section>
+
+    <!-- Serviços Section -->
+    <section id="servicos" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-slate-900 mb-4">Nossos Serviços</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">Oferecemos uma gama completa de serviços para deixar seu veículo impecável, desde lavagens simples até tratamentos de pintura avançados.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Serviço 1 -->
+                <div class="bg-slate-50 p-8 rounded-2xl card-hover border border-slate-100">
+                    <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="droplets" class="w-7 h-7 text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Lavagem Completa</h3>
+                    <p class="text-slate-600 mb-4">Limpeza externa e interna completa, incluindo aspiração, limpeza de painel e vidros.</p>
+                    <ul class="text-sm text-slate-500 space-y-2">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Shampoo especial</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Cera protetora</li>
+                    </ul>
+                </div>
+
+                <!-- Serviço 2 -->
+                <div class="bg-slate-50 p-8 rounded-2xl card-hover border border-slate-100">
+                    <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="sparkles" class="w-7 h-7 text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Polimento</h3>
+                    <p class="text-slate-600 mb-4">Remoção de riscos leves, oxidação e revitalização do brilho da pintura.</p>
+                    <ul class="text-sm text-slate-500 space-y-2">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> 3 etapas</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Alta performance</li>
+                    </ul>
+                </div>
+
+                <!-- Serviço 3 -->
+                <div class="bg-slate-50 p-8 rounded-2xl card-hover border border-slate-100">
+                    <div class="w-14 h-14 bg-amber-100 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="shield" class="w-7 h-7 text-amber-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Cristalização</h3>
+                    <p class="text-slate-600 mb-4">Proteção duradoura da pintura contra agentes externos e UV.</p>
+                    <ul class="text-sm text-slate-500 space-y-2">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Até 12 meses</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Garantia real</li>
+                    </ul>
+                </div>
+
+                <!-- Serviço 4 -->
+                <div class="bg-slate-50 p-8 rounded-2xl card-hover border border-slate-100">
+                    <div class="w-14 h-14 bg-rose-100 rounded-xl flex items-center justify-center mb-6">
+                        <i data-lucide="armchair" class="w-7 h-7 text-rose-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Higienização Interna</h3>
+                    <p class="text-slate-600 mb-4">Limpeza profunda de estofados, carpetes e teto, removendo ácaros e odores.</p>
+                    <ul class="text-sm text-slate-500 space-y-2">
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Extratora industrial</li>
+                        <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-green-500"></i> Produtos hipoalergênicos</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Preços Section -->
+    <section id="precos" class="py-20 bg-slate-900 text-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">Tabela de Preços</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto">Valores justos e transparentes para todos os tipos de veículos.</p>
+            </div>
+
+            <!-- Carros Pequenos/Médios -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-center mb-8 text-blue-400">Carros Pequenos e Médios</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                    <!-- Ducha Apenas -->
+                    <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 card-hover text-center">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="droplets" class="w-6 h-6 text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Ducha</h3>
+                        <div class="text-3xl font-bold text-blue-400 mb-2">R$ 10</div>
+                        <p class="text-slate-400 text-sm">Apenas lavagem rápida com ducha</p>
+                    </div>
+
+                    <!-- Ducha + Pretinho -->
+                    <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 card-hover text-center">
+                        <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="circle" class="w-6 h-6 text-amber-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Ducha + Pretinho</h3>
+                        <div class="text-3xl font-bold text-blue-400 mb-2">R$ 15</div>
+                        <p class="text-slate-400 text-sm">Lavagem + aplicação de pretinho nos pneus</p>
+                    </div>
+
+                    <!-- Ducha + Secar + Pretinho -->
+                    <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 card-hover text-center">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-green-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Ducha + Secar + Pretinho</h3>
+                        <div class="text-3xl font-bold text-blue-400 mb-2">R$ 25</div>
+                        <p class="text-slate-400 text-sm">Lavagem, secagem completa e pretinho</p>
+                    </div>
+
+                    <!-- Completa -->
+                    <div class="bg-blue-600 rounded-2xl p-6 border border-blue-500 card-hover text-center transform scale-105 shadow-2xl shadow-blue-500/25">
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                            <span class="bg-amber-400 text-slate-900 px-3 py-1 rounded-full text-xs font-bold">TOP</span>
+                        </div>
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-4 mt-2">
+                            <i data-lucide="sparkles" class="w-6 h-6 text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Completa</h3>
+                        <div class="text-3xl font-bold text-white mb-2">R$ 50</div>
+                        <p class="text-blue-100 text-sm">Serviço completo de lavagem</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Picapes e Carros Grandes -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-center mb-8 text-amber-400">Picapes e Carros Grandes</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                    <!-- Ducha -->
+                    <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 card-hover text-center">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="droplets" class="w-6 h-6 text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Ducha</h3>
+                        <div class="text-3xl font-bold text-amber-400 mb-2">R$ 15</div>
+                        <p class="text-slate-400 text-sm">Apenas lavagem rápida com ducha</p>
+                    </div>
+
+                    <!-- Ducha + Pretinho -->
+                    <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 card-hover text-center">
+                        <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="circle" class="w-6 h-6 text-amber-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Ducha + Pretinho</h3>
+                        <div class="text-3xl font-bold text-amber-400 mb-2">R$ 20</div>
+                        <p class="text-slate-400 text-sm">Lavagem + aplicação de pretinho nos pneus</p>
+                    </div>
+
+                    <!-- Ducha + Secar + Pretinho -->
+                    <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700 card-hover text-center">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-green-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Ducha + Secar + Pretinho</h3>
+                        <div class="text-3xl font-bold text-amber-400 mb-2">R$ 30</div>
+                        <p class="text-slate-400 text-sm">Lavagem, secagem completa e pretinho</p>
+                    </div>
+
+                    <!-- Completa -->
+                    <div class="bg-amber-600 rounded-2xl p-6 border border-amber-500 card-hover text-center transform scale-105 shadow-2xl shadow-amber-500/25">
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                            <span class="bg-white text-amber-600 px-3 py-1 rounded-full text-xs font-bold">TOP</span>
+                        </div>
+                        <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-4 mt-2">
+                            <i data-lucide="sparkles" class="w-6 h-6 text-amber-600"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white mb-2">Completa</h3>
+                        <div class="text-3xl font-bold text-white mb-2">R$ 60</div>
+                        <p class="text-amber-100 text-sm">Serviço completo de lavagem</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aviso Importante -->
+            <div class="max-w-2xl mx-auto bg-amber-500/10 border border-amber-500/30 rounded-xl p-6 text-center">
+                <div class="flex items-center justify-center gap-2 mb-2">
+                    <i data-lucide="alert-circle" class="w-5 h-5 text-amber-400"></i>
+                    <span class="text-amber-400 font-bold">Atenção</span>
+                </div>
+                <p class="text-slate-300">Será adicionado <span class="text-amber-400 font-bold">+ R$ 5</span> em qualquer lavagem para serviços especiais ou adicionais.</p>
+            </div>
+
+            <!-- Tabela Comparativa -->
+            <div class="mt-12 max-w-4xl mx-auto">
+                <h3 class="text-2xl font-bold text-center mb-8">Comparativo de Preços</h3>
+                <div class="bg-slate-800 rounded-2xl overflow-hidden">
+                    <div class="grid grid-cols-3 gap-4 p-6 border-b border-slate-700 font-semibold text-slate-300 text-center">
+                        <div>Serviço</div>
+                        <div>Carros P/M</div>
+                        <div>Picapes/Grandes</div>
+                    </div>
+                    <div class="divide-y divide-slate-700">
+                        <div class="grid grid-cols-3 gap-4 p-4 hover:bg-slate-700/50 transition text-center">
+                            <div class="text-white text-left pl-4">Ducha Apenas</div>
+                            <div class="text-blue-400 font-semibold">R$ 10</div>
+                            <div class="text-amber-400 font-semibold">R$ 15</div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4 p-4 hover:bg-slate-700/50 transition text-center">
+                            <div class="text-white text-left pl-4">Ducha + Pretinho</div>
+                            <div class="text-blue-400 font-semibold">R$ 15</div>
+                            <div class="text-amber-400 font-semibold">R$ 20</div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4 p-4 hover:bg-slate-700/50 transition text-center">
+                            <div class="text-white text-left pl-4">Ducha + Secar + Pretinho</div>
+                            <div class="text-blue-400 font-semibold">R$ 25</div>
+                            <div class="text-amber-400 font-semibold">R$ 30</div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-4 p-4 hover:bg-slate-700/50 transition text-center bg-slate-700/30">
+                            <div class="text-white font-bold text-left pl-4">Completa</div>
+                            <div class="text-blue-400 font-bold">R$ 50</div>
+                            <div class="text-amber-400 font-bold">R$ 60</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Eventos Section -->
+    
+    <!-- Eventos Section -->
+    <section id="eventos" class="py-20 bg-slate-50">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold text-slate-900 mb-6">Eventos & Promoções</h2>
+            
+            <div class="bg-white rounded-2xl shadow-lg p-16 max-w-2xl mx-auto">
+                <div class="flex justify-center mb-6">
+                    <i data-lucide="clock" class="w-16 h-16 text-blue-500"></i>
+                </div>
+                
+                <h3 class="text-3xl font-bold text-slate-900 mb-4">Em breve</h3>
+                
+                <p class="text-slate-600 text-lg">
+                    Estamos preparando promoções e eventos especiais para nossos clientes.
+                    Fique ligado! 🚗✨
+                </p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Ajuda e Suporte Section -->
+    <section id="suporte" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold text-slate-900 mb-4">Ajuda e Suporte</h2>
+                    <p class="text-slate-600">Tire suas dúvidas ou entre em contato conosco.</p>
+                </div>
+
+                <!-- FAQ -->
+                <div class="mb-12 space-y-4">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-6">Perguntas Frequentes</h3>
+                    
+                    <div class="border border-slate-200 rounded-lg overflow-hidden">
+                        <button class="w-full px-6 py-4 text-left flex justify-between items-center bg-slate-50 hover:bg-slate-100 transition" onclick="toggleFaq(this)">
+                            <span class="font-semibold text-slate-900">Quanto tempo dura a lavagem completa?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-500 transform transition-transform"></i>
+                        </button>
+                        <div class="hidden px-6 py-4 bg-white border-t border-slate-200">
+                            <p class="text-slate-600">A lavagem completa leva em média 1h30 a 2h, dependendo do tamanho e estado do veículo. Trabalhamos com qualidade, sem pressa.</p>
+                        </div>
+                    </div>
+
+                    <div class="border border-slate-200 rounded-lg overflow-hidden">
+                        <button class="w-full px-6 py-4 text-left flex justify-between items-center bg-slate-50 hover:bg-slate-100 transition" onclick="toggleFaq(this)">
+                            <span class="font-semibold text-slate-900">Preciso agendar ou posso ir sem hora marcada?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-500 transform transition-transform"></i>
+                        </button>
+                        <div class="hidden px-6 py-4 bg-white border-t border-slate-200">
+                            <p class="text-slate-600">Recomendamos agendar para garantir atendimento imediato, mas aceitamos clientes sem hora marcada conforme disponibilidade.</p>
+                        </div>
+                    </div>
+
+                    <div class="border border-slate-200 rounded-lg overflow-hidden">
+                        <button class="w-full px-6 py-4 text-left flex justify-between items-center bg-slate-50 hover:bg-slate-100 transition" onclick="toggleFaq(this)">
+                            <span class="font-semibold text-slate-900">Quais formas de pagamento são aceitas?</span>
+                            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-500 transform transition-transform"></i>
+                        </button>
+                        <div class="hidden px-6 py-4 bg-white border-t border-slate-200">
+                            <p class="text-slate-600">Aceitamos dinheiro, PIX, cartões de débito e crédito (parcelamos em até 3x sem juros para serviços acima de R$ 300).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contato Form -->
+                <div id="contato" class="bg-slate-50 p-8 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-slate-900 mb-6">Fale Conosco</h3>
+                    <form class="space-y-4" onsubmit="enviarContato(event)">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Nome</label>
+                                <input type="text" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" placeholder="Seu nome" id="contato_nome" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Telefone</label>
+                                <input type="tel" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" placeholder="(00) 00000-0000" id="contato_telefone" required>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Email</label>
+                            <input type="email" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" placeholder="seu@email.com" id="contato_email" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Mensagem</label>
+                            <textarea rows="4" class="w-full px-4 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none" placeholder="Como podemos ajudar?" id="contato_mensagem" required></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition">
+                            Enviar Mensagem
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    
+    <!-- Localização Section -->
+    <section id="localizacao" class="py-20 bg-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-4xl font-bold text-slate-900 mb-6">Nossa Localização</h2>
+            <p class="text-slate-600 mb-6 text-lg">Av. Pires do Rio, 1129</p>
+
+            <a href="https://www.google.com/maps/search/?api=1&query=Av.+Pires+do+Rio,+1129"
+               target="_blank"
+               class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-semibold text-lg transition">
+               <i data-lucide="map-pin" class="w-5 h-5"></i>
+               Abrir no Google Maps
+            </a>
+        </div>
+    </section>
+
+
+<section id="funcionamento" class="py-20 bg-slate-50">
+<div class="container mx-auto px-6 text-center">
+<h2 class="text-4xl font-bold text-slate-900 mb-10">Dias de Funcionamento</h2>
+
+<div class="max-w-xl mx-auto bg-white rounded-2xl shadow-lg p-10 text-lg">
+<p class="mb-2"><b>Segunda:</b> Fechado</p>
+<p class="mb-2"><b>Terça - Sábado:</b> 08:30 às 17:30</p>
+<p class="mb-2"><b>Domingo:</b> 08:30 às 14:00</p>
 </div>
-<div style="display:flex;flex-direction:column;gap:8px">
-          <button id="btnRestart">Reiniciar</button>
-          <button id="btnPause">Pausar</button>
-          <div style="font-size:13px;color:#9fb2c6">
-            Poderes: J1 (T) | J2 (M)
-          </div>
-        </div>
 </div>
-      </div>
+</section>
 
-      <div class="card">
-        <h1>Controles</h1>
-        <div style="display:flex;flex-direction:column;gap:6px">
-          <small><strong>Jogador 1</strong>: W A S D</small>
-          <small><strong>Jogador 2</strong>: ← ↑ ↓ →</small>
-          <small>Segure a tecla para mover — cada tile que o jogador atravessa é pintado.</small>
+<section id="agendamento" class="py-20 bg-white">
+<div class="container mx-auto px-6 text-center">
+<h2 class="text-4xl font-bold text-slate-900 mb-10">Agendar Horário</h2>
+
+<div class="max-w-xl mx-auto bg-slate-50 rounded-2xl p-10 shadow">
+
+<form onsubmit="enviarAgendamento(event)">
+
+<div class="mb-4">
+<input required id="nome" placeholder="Seu nome"
+class="w-full px-4 py-3 border rounded-lg"/>
+</div>
+
+<div class="mb-4">
+<input required id="telefone" placeholder="Telefone"
+class="w-full px-4 py-3 border rounded-lg"/>
+</div>
+
+<div class="mb-4">
+<input required type="date" id="data"
+class="w-full px-4 py-3 border rounded-lg"/>
+</div>
+
+<div class="mb-4">
+<input required type="time" id="hora"
+class="w-full px-4 py-3 border rounded-lg"/>
+</div>
+
+<div class="mb-6">
+<input id="carro" placeholder="Modelo do carro"
+class="w-full px-4 py-3 border rounded-lg"/>
+</div>
+
+<button type="submit"
+class="bg-green-500 hover:bg-green-600 text-white px-8 py-3 rounded-full font-semibold">
+Agendar pelo WhatsApp
+</button>
+
+</form>
+</div>
+</div>
+</section>
+<footer class="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i data-lucide="car" class="w-6 h-6 text-blue-500"></i>
+                        <span class="text-xl font-bold text-white">Lava<span class="text-blue-500">Rápido</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400">Cuidando do seu veículo com excelência e dedicação desde 2020.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Links Rápidos</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#home" class="hover:text-blue-500 transition">Home</a></li>
+                        <li><a href="#servicos" class="hover:text-blue-500 transition">Serviços</a>
+                    <a href="#funcionamento" class="nav-link text-slate-300 hover:text-white transition">Funcionamento</a>
+                    <a href="#agendamento" class="nav-link text-slate-300 hover:text-white transition">Agendar</a></li>
+                        <li><a href="#precos" class="hover:text-blue-500 transition">Preços</a></li>
+                        <li><a href="#eventos" class="hover:text-blue-500 transition">Eventos</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Contato</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-blue-500"></i>
+                            Av. Pires do Rio, 1129
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4 text-blue-500"></i>
+                            (11) 95440-8697
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="instagram" class="w-4 h-4 text-blue-500"></i>
+                            @lavarapido_oficial
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Horário</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li>Ter - Sáb: 8h30 às 17h30</li>
+                        <li>Domingo: 8h30 às 14h</li>
+                        <li>Segunda: Fechado</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-sm text-slate-500">&copy; 2024 Lava Rápido Estética Automotiva. Todos os direitos reservados.</p>
+                
+                <!-- Créditos do Criador -->
+                <div class="flex items-center gap-2 text-sm">
+                    <span class="text-slate-500">Desenvolvido por</span>
+                    <a href="https://instagram.com/eu_santos_jj" target="_blank" class="text-blue-500 hover:text-blue-400 font-medium flex items-center gap-1">
+                        Renan Oliveira
+                        <i data-lucide="external-link" class="w-3 h-3"></i>
+                    </a>
+                </div>
+            </div>
         </div>
-      </div>
+    </footer>
 
-      <div class="card footer">
-        Protótipo simples — posso adaptar para: power-ups, IA, rede (multiplayer online) ou diferentes modos.
-      </div>
-    </div>
-  </div>
-  <script>
-document.addEventListener('DOMContentLoaded', function() {
-// Config
-  const canvas = document.getElementById('game');
-  const ctx = canvas.getContext('2d');
-  const W = canvas.width, H = canvas.height;
-  const cols = 30, rows = 20; // grid
-  const tile = Math.floor(W/cols);
-  const grid = new Array(cols*rows).fill(null); // null | 'p1' | 'p2'
-  const gameTime = 60; // seconds
-  // Players
-  const players = {
-    p1: {x: tile*2 + tile/2, y: tile*2 + tile/2, speed: 140, color: '#ff4757', keys:{up:'w',left:'a',down:'s',right:'d', power:'t'}, powerActive: false, powerTimer: 0, powerType: null },
-    p2: {x: W - tile*2 - tile/2, y: H - tile*2 - tile/2, speed: 140, color: '#3b82f6', keys:{up:'ArrowUp',left:'ArrowLeft',down:'ArrowDown',right:'ArrowRight', power:'m'}, powerActive: false, powerTimer: 0, powerType: null }
-  };
-  // Power-ups
-  const powerUps = [];
-  const powerTypes = [
-    { 
-      name: 'Velocidade', 
-      color: 'var(--power-yellow)', 
-      icon: '⚡', 
-      duration: 5, 
-      effect: (p) => { 
-        p.speed = 200;
-        p.originalSpeed = p.originalSpeed || p.speed;
-      },
-      cleanup: (p) => { p.speed = p.originalSpeed; }
-    },
-    { 
-      name: 'Pintura Dupla', 
-      color: 'var(--power-green)', 
-      icon: '🖌️', 
-      duration: 5, 
-      effect: (p) => { 
-        p.paintRadius = 2;
-        p.originalPaintRadius = p.originalPaintRadius || 1;
-      },
-      cleanup: (p) => { p.paintRadius = p.originalPaintRadius; }
-    },
-    { 
-      name: 'Congelar', 
-      color: 'var(--power-blue)', 
-      icon: '❄️', 
-      duration: 3, 
-      effect: (p, opponent) => { 
-        if(opponent) {
-          opponent.frozen = true;
-          opponent.originalSpeed = opponent.originalSpeed || opponent.speed;
-          opponent.speed = 70;
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/5511954408697" target="_blank" class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg hover:shadow-xl transition z-50 flex items-center gap-2 group">
+        <i data-lucide="message-circle" class="w-6 h-6"></i>
+        <span class="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-300 whitespace-nowrap">Fale Conosco</span>
+    </a>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // FAQ Toggle
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('[data-lucide="chevron-down"]');
+            
+            content.classList.toggle('hidden');
+            if (content.classList.contains('hidden')) {
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                icon.style.transform = 'rotate(180deg)';
+            }
         }
-      },
-      cleanup: (p, opponent) => { 
-        if(opponent) {
-          opponent.speed = opponent.originalSpeed;
-          opponent.frozen = false;
-        }
-      }
-    },
-    { 
-      name: 'Invisibilidade', 
-      color: 'var(--power-purple)', 
-      icon: '👻', 
-      duration: 4, 
-      effect: (p) => { p.stealth = true; },
-      cleanup: (p) => { p.stealth = false; }
-    },
-    { 
-      name: 'Teleporte', 
-      color: 'var(--power-pink)', 
-      icon: '🌀', 
-      duration: 0, 
-      effect: (p) => { 
-        p.x = Math.random() * (W - tile*2) + tile;
-        p.y = Math.random() * (H - tile*2) + tile;
-        // Paint new position
-        paintTileForPlayer(p.x, p.y, p === players.p1 ? 'p1' : 'p2');
-      } 
-    },
-    { 
-      name: 'Imã', 
-      color: 'var(--power-red)', 
-      icon: '🧲', 
-      duration: 6, 
-      effect: (p) => { p.magnet = true; },
-      cleanup: (p) => { p.magnet = false; }
-    },
-    { 
-      name: 'Escudo', 
-      color: 'var(--power-teal)', 
-      icon: '🛡️', 
-      duration: 5, 
-      effect: (p) => { p.shield = true; },
-      cleanup: (p) => { p.shield = false; }
-    },
-    { 
-      name: 'Bomba', 
-      color: 'var(--power-orange)', 
-      icon: '💣', 
-      duration: 0, 
-      effect: (p, opponent) => {
-        // Clear 3x3 area around player
-        const cx = Math.floor(p.x / tile);
-        const cy = Math.floor(p.y / tile);
-        for(let x = cx - 1; x <= cx + 1; x++) {
-          for(let y = cy - 1; y <= cy + 1; y++) {
-            const i = idx(x,y);
-            if(i >= 0) grid[i] = null;
-          }
-        }
-        // Visual effect
-        ctx.fillStyle = 'rgba(255,165,0,0.5)';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, tile*1.5, 0, Math.PI*2);
-        ctx.fill();
-      } 
-    }
-  ];
-const keysDown = {};
-  let last = performance.now();
-  let elapsed = 0;
-  let remaining = gameTime;
-  let running = true;
 
-  // Helpers
-  function idx(cx,cy){
-    if(cx<0||cx>=cols||cy<0||cy>=rows) return -1;
-    return cy*cols + cx;
-  }
-  function paintTileForPlayer(px,py, id){
-    const p = players[id];
-    const radius = p.paintRadius || 1;
-    const cx = Math.floor(px / tile);
-    const cy = Math.floor(py / tile);
-    
-    for(let x = cx - radius + 1; x <= cx + radius - 1; x++) {
-      for(let y = cy - radius + 1; y <= cy + radius - 1; y++) {
-        const i = idx(x,y);
-        if(i >= 0) grid[i] = id;
-      }
-    }
-  }
-  function spawnPowerUp() {
-    if(powerUps.length < 3 && Math.random() < 0.02) {
-const type = powerTypes[Math.floor(Math.random() * powerTypes.length)];
-      powerUps.push({
-        x: Math.floor(Math.random() * (cols-2) + 1) * tile + tile/2,
-        y: Math.floor(Math.random() * (rows-2) + 1) * tile + tile/2,
-        type: type,
-        timer: 10
-      });
-    }
-  }
-  function updatePowerStatus() {
-    const p1 = players.p1;
-    const p2 = players.p2;
-    
-    const p1Status = p1.powerActive 
-      ? `<span class="power-icon">${p1.powerType.icon}</span>J1: ${p1.powerType.name} (${p1.powerTimer.toFixed(1)}s)`
-      : p1.powerType 
-        ? `<span class="power-icon">✅</span>J1: ${p1.powerType.name} (pronto)`
-        : '<span class="power-icon">⏳</span>J1: Nenhum poder ativo';
-    
-    const p2Status = p2.powerActive 
-      ? `<span class="power-icon">${p2.powerType.icon}</span>J2: ${p2.powerType.name} (${p2.powerTimer.toFixed(1)}s)`
-      : p2.powerType 
-        ? `<span class="power-icon">✅</span>J2: ${p2.powerType.name} (pronto)`
-        : '<span class="power-icon">⏳</span>J2: Nenhum poder ativo';
-    
-    document.getElementById('p1Power').innerHTML = p1Status;
-    document.getElementById('p2Power').innerHTML = p2Status;
-  }
-function update(dt){
-    // Spawn power-ups
-    spawnPowerUp();
+        // Smooth Scroll for Navigation Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
 
-    // Update power-ups
-    for(let i = powerUps.length-1; i >= 0; i--) {
-      powerUps[i].timer -= dt;
-      if(powerUps[i].timer <= 0) {
-        powerUps.splice(i, 1);
-      }
-    }
-    updatePowerStatus();
-for(let i = powerUps.length-1; i >= 0; i--) {
-      powerUps[i].timer -= dt;
-      if(powerUps[i].timer <= 0) {
-        powerUps.splice(i, 1);
-      }
-    }
+        // Header Background on Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+    </script>
 
-    // Move players and handle power-ups
-    for(const id of ['p1','p2']){
-      const p = players[id];
-      // Handle power activation
-      if(keysDown[p.keys.power] && !p.powerActive && p.powerType) {
-        p.powerActive = true;
-        p.powerTimer = p.powerType.duration;
-        const opponent = id === 'p1' ? players.p2 : players.p1;
-        p.powerType.effect(p, opponent);
-      }
-// Update active power
-      if(p.powerActive) {
-        p.powerTimer -= dt;
-        if(p.powerTimer <= 0) {
-          p.powerActive = false;
-          p.speed = 140;
-          if(p.paintRadius) p.paintRadius = 1;
-          if(p.powerType.cleanup) p.powerType.cleanup(p);
-          p.powerType = null;
-        }
-      }
+<script>
+function enviarAgendamento(e){
+e.preventDefault();
 
-      // Magnet effect - attract nearby power-ups
-      if(p.magnet) {
-        for(let i = 0; i < powerUps.length; i++) {
-          const pu = powerUps[i];
-          const dist = Math.hypot(p.x - pu.x, p.y - pu.y);
-          if(dist < tile * 3) {
-            const angle = Math.atan2(p.y - pu.y, p.x - pu.x);
-            pu.x += Math.cos(angle) * -100 * dt;
-            pu.y += Math.sin(angle) * -100 * dt;
-          }
-        }
-      }
-// Movement
-      let dx=0, dy=0;
-      if(keysDown[p.keys.left]) dx -= 1;
-      if(keysDown[p.keys.right]) dx += 1;
-      if(keysDown[p.keys.up]) dy -= 1;
-      if(keysDown[p.keys.down]) dy += 1;
-      if(dx!==0 || dy!==0){
-        const len = Math.hypot(dx,dy);
-        dx = dx/len; dy = dy/len;
-        p.x += dx * p.speed * dt;
-        p.y += dy * p.speed * dt;
-        // clamp
-        p.x = Math.max(tile/2, Math.min(W - tile/2, p.x));
-        p.y = Math.max(tile/2, Math.min(H - tile/2, p.y));
-      }
+let nome=document.getElementById('nome').value;
+let telefone=document.getElementById('telefone').value;
+let data=document.getElementById('data').value;
+let hora=document.getElementById('hora').value;
+let carro=document.getElementById('carro').value;
 
-      // Paint tile under player
-      paintTileForPlayer(p.x, p.y, id);
+let msg=`Olá, gostaria de agendar lavagem:
 
-      // Check power-up collision
-      for(let i = powerUps.length-1; i >= 0; i--) {
-        const pu = powerUps[i];
-        if(Math.hypot(p.x - pu.x, p.y - pu.y) < tile) {
-          p.powerType = pu.type;
-          powerUps.splice(i, 1);
-          break;
-        }
-      }
-    }
-  }
-  function draw(){
-    // background
-    ctx.clearRect(0,0,W,H);
-    ctx.fillStyle = '#071827';
-    ctx.fillRect(0,0,W,H);
+Nome: ${nome}
+Telefone: ${telefone}
+Carro: ${carro}
+Data: ${data}
+Hora: ${hora}`;
 
-    // draw power-ups with pulsing effect
-    for(const pu of powerUps) {
-      const pulse = Math.sin(Date.now()/300) * 3 + 3;
-      ctx.beginPath();
-      ctx.fillStyle = pu.type.color;
-      ctx.shadowColor = pu.type.color;
-      ctx.shadowBlur = 10;
-      ctx.arc(pu.x, pu.y, tile*0.3 + pulse, 0, Math.PI*2);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = '#fff';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      // Draw icon
-      ctx.font = `${tile*0.4}px Arial`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#fff';
-      ctx.fillText(pu.type.icon, pu.x, pu.y);
-    }
-    // draw grid tiles with subtle glow
-    for(let y=0;y<rows;y++){
-      for(let x=0;x<cols;x++){
-        const i = idx(x,y);
-        const owner = grid[i];
-        if(owner==='p1'){
-          ctx.fillStyle = players.p1.color;
-          ctx.globalAlpha = 0.3;
-          ctx.fillRect(x*tile, y*tile, tile, tile);
-          ctx.shadowColor = players.p1.color;
-          ctx.shadowBlur = 5;
-          ctx.fillRect(x*tile, y*tile, tile, tile);
-          ctx.shadowBlur = 0;
-        } else if(owner==='p2'){
-          ctx.fillStyle = players.p2.color;
-          ctx.globalAlpha = 0.3;
-          ctx.fillRect(x*tile, y*tile, tile, tile);
-          ctx.shadowColor = players.p2.color;
-          ctx.shadowBlur = 5;
-          ctx.fillRect(x*tile, y*tile, tile, tile);
-          ctx.shadowBlur = 0;
-        }
-        // tile border
-        ctx.globalAlpha = 0.1;
-        ctx.strokeStyle = '#9fb2c6';
-        ctx.strokeRect(x*tile, y*tile, tile, tile);
-      }
-    }
-    ctx.globalAlpha = 1;
+let url="https://wa.me/5511954408697?text="+encodeURIComponent(msg);
 
-    // draw players with better effects
-    for(const id of ['p1','p2']){
-      const p = players[id];
-      if(!p.stealth) {
-        // Player glow
-        ctx.beginPath();
-        ctx.fillStyle = p.color;
-        ctx.shadowColor = p.color;
-        ctx.shadowBlur = 15;
-        ctx.arc(p.x, p.y, tile*0.4, 0, Math.PI*2);
-        ctx.fill();
-        ctx.shadowBlur = 0;
-        
-        // Player core
-        ctx.beginPath();
-        ctx.fillStyle = p.color;
-        ctx.arc(p.x, p.y, tile*0.35, 0, Math.PI*2);
-        ctx.fill();
-        
-        // outline
-        ctx.lineWidth = 3;
-        ctx.strokeStyle = '#0b1220';
-        ctx.stroke();
-        
-        // shield effect
-        if(p.shield) {
-          ctx.beginPath();
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 2;
-          ctx.setLineDash([5, 3]);
-          ctx.arc(p.x, p.y, tile*0.45 + 5, 0, Math.PI*2);
-          ctx.stroke();
-          ctx.setLineDash([]);
-        }
-        
-        // frozen effect
-        if(p.frozen) {
-          ctx.beginPath();
-          ctx.strokeStyle = '#3b82f6';
-          ctx.lineWidth = 2;
-          ctx.setLineDash([3, 3]);
-          ctx.arc(p.x, p.y, tile*0.5, 0, Math.PI*2);
-          ctx.stroke();
-          ctx.setLineDash([]);
-        }
-      }
-    }
-  }
-function updateScoreHUD(){
-    const s1 = grid.filter(g=>g==='p1').length;
-    const s2 = grid.filter(g=>g==='p2').length;
-    document.getElementById('score1').textContent = s1;
-    document.getElementById('score2').textContent = s2;
-  }
-
-  function gameLoop(now){
-    const dt = Math.min(0.05, (now - last) / 1000);
-    last = now;
-    if(running){
-      elapsed += dt;
-      // countdown
-      remaining = Math.max(0, gameTime - Math.floor(elapsed));
-      document.getElementById('timer').textContent = remaining;
-
-      update(dt);
-      updateScoreHUD();
-      draw();
-
-      if(remaining<=0){
-        running = false;
-        // show result
-        const s1 = grid.filter(g=>g==='p1').length;
-        const s2 = grid.filter(g=>g==='p2').length;
-        setTimeout(()=>{
-          const msg = (s1>s2)? 'Jogador 1 venceu!': (s2>s1)? 'Jogador 2 venceu!': 'Empate!';
-          alert(msg + `\nPlacar: ${s1} x ${s2}`);
-        }, 50);
-      }
-    }
-    requestAnimationFrame(gameLoop);
-  }
-
-  // Input
-  window.addEventListener('keydown', e=>{ keysDown[e.key] = true; });
-  window.addEventListener('keyup', e=>{ keysDown[e.key] = false; });
-  // Buttons
-  document.getElementById('btnRestart').addEventListener('click', ()=>{
-    for(let i=0;i<grid.length;i++) grid[i]=null;
-    // reset players positions and states
-    players.p1.x = tile*2 + tile/2; players.p1.y = tile*2 + tile/2;
-    players.p2.x = W - tile*2 - tile/2; players.p2.y = H - tile*2 - tile/2;
-    players.p1.powerActive = false; players.p1.powerType = null; 
-    players.p1.speed = 140; players.p1.stealth = false; 
-    players.p1.magnet = false; players.p1.shield = false;
-    players.p2.powerActive = false; players.p2.powerType = null; 
-    players.p2.speed = 140; players.p2.stealth = false;
-    players.p2.magnet = false; players.p2.shield = false;
-powerUps.length = 0;
-    elapsed = 0; remaining = gameTime; running = true;
-  });
-document.getElementById('btnPause').addEventListener('click', (ev)=>{
-    running = !running;
-    ev.target.textContent = running? 'Pausar' : 'Continuar';
-  });
-
-  // Initialize: paint starting tiles
-  paintTileForPlayer(players.p1.x, players.p1.y, 'p1');
-  paintTileForPlayer(players.p2.x, players.p2.y, 'p2');
-
-  requestAnimationFrame(gameLoop);
-})();
+window.open(url,'_blank');
+}
 </script>
+
+
+<script>
+function enviarContato(e){
+e.preventDefault();
+
+let nome=document.getElementById('contato_nome').value;
+let telefone=document.getElementById('contato_telefone').value;
+let email=document.getElementById('contato_email').value;
+let mensagem=document.getElementById('contato_mensagem').value;
+
+let msg=`Olá, entrei pelo site:
+
+Nome: ${nome}
+Telefone: ${telefone}
+Email: ${email}
+
+Mensagem:
+${mensagem}`;
+
+let url="https://wa.me/5511954408697?text="+encodeURIComponent(msg);
+
+window.open(url,'_blank');
+}
+</script>
+
 </body>
 </html>
